@@ -17,9 +17,11 @@ def manage_streams(args: List[str]) -> None:
     try:
         f = open(filename, "r")
         content = f.read()
-        sys.stdout.write("---\n")
+        sys.stdout.write("---")
+        print()
         sys.stdout.write(content)
-        sys.stdout.write("---\n")
+        sys.stdout.write("---")
+        print()
         f.close()
         sys.stdout.write(f"File '{filename}' closed.\n")
         sys.stdout.flush()

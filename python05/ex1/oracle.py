@@ -4,8 +4,8 @@ import sys
 
 def main() -> None:
     try:
-        import dotenv  # type: ignore[import-not-found]
-        dotenv.load_dotenv(dotenv.find_dotenv(use_required_attribute=False))
+        import dotenv  # type: ignore
+        dotenv.load_dotenv()
     except ImportError:
         print("Error: python-dotenv is not installed.", file=sys.stderr)
         sys.exit(1)
@@ -17,7 +17,8 @@ def main() -> None:
     zion: str = os.environ.get("ZION_ENDPOINT", "")
 
     print("ORACLE STATUS: Consulting the configuration...")
-    print("\nConfiguration loaded:")
+    print()
+    print("Configuration loaded:")
 
     if mode == "production":
         print("Mode: production")
@@ -37,11 +38,13 @@ def main() -> None:
         print(f"Log Level: {log}")
         print(f"Remote Network: {net_status}")
 
-    print("\nConfiguration security check:")
+    print()
+    print("Configuration security check:")
     print("[OK] No hardcoded secrets detected")
     print("[OK] .env file properly ignored by git")
     print("[OK] Production overrides available")
-    print("\nThe Oracle sees all configurations.")
+    print()
+    print("The Oracle sees all configurations.")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 import abc
-from typing import Any, Union, List, Dict
+from typing import Any, Dict, List, Union
 
 
 class DataProcessor(abc.ABC):
@@ -23,12 +23,12 @@ class DataProcessor(abc.ABC):
 
 class NumericProcessor(DataProcessor):
     def validate(self, data: Any) -> bool:
-        if isinstance(data, (int, float)):
+        if isinstance(data, (int, float)) and not isinstance(data, bool):
             return True
-        if isinstance(data, list):
-            return (
-                all(isinstance(x, (int, float)) for x in data)
-                and len(data) > 0
+        if isinstance(data, list) and len(data) > 0:
+            return all(
+                isinstance(x, (int, float)) and not isinstance(x, bool)
+                for x in data
             )
         return False
 
@@ -77,15 +77,16 @@ class LogProcessor(DataProcessor):
                 and "log_level" in data
                 and "log_message" in data
             )
-        if isinstance(data, list):
-            return (
-                all(
-                    isinstance(x, dict)
-                    and "log_level" in x
-                    and "log_message" in x
-                    for x in data
+        if isinstance(data, list) and len(data) > 0:
+            return all(
+                isinstance(x, dict)
+                and all(
+                    isinstance(k, str) and isinstance(v, str)
+                    for k, v in x.items()
                 )
-                and len(data) > 0
+                and "log_level" in x
+                and "log_message" in x
+                for x in data
             )
         return False
 
@@ -121,7 +122,7 @@ if __name__ == "__main__":
     print("Processing data:")
     np.ingest([1, 2, 3, 4, 5])
     print("Extracting 3 values...")
-    for i in range(3):
+    for _ in range(3):
         r, v = np.output()
         print(f"Numeric value {r}: {v}")
     print("Testing Text Processor...")
@@ -140,6 +141,6 @@ if __name__ == "__main__":
     print(f"Processing data: {logs}")
     lp.ingest(logs)
     print("Extracting 2 values...")
-    for i in range(2):
+    for _ in range(2):
         r, v = lp.output()
         print(f"Log entry {r}: {v}")

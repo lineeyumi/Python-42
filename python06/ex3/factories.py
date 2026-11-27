@@ -1,5 +1,5 @@
 import abc
-from ex3.creatures import Creature, Flameling, Pyrodon, Shiftling, Morphagon
+from ex3.creatures import Creature, Flameling, Morphagon, Pyrodon, Shiftling
 
 
 class CreatureFactory(abc.ABC):

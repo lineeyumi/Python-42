@@ -1,18 +1,17 @@
 import typing
-from data_processor import NumericProcessor, TextProcessor, LogProcessor
-from data_stream import DataStream
+from data_processor import LogProcessor, NumericProcessor, TextProcessor
+from data_stream import DataStream as BaseDataStream
 
 
-@typing.runtime_checkable
 class ExportPlugin(typing.Protocol):
     def process_output(self, data: list[tuple[int, str]]) -> None:
         pass
 
 
-class PipelineDataStream(DataStream):
+class DataStream(BaseDataStream):
     def output_pipeline(self, nb: int, plugin: ExportPlugin) -> None:
         for proc in self.processors:
-            collected = []
+            collected: list[tuple[int, str]] = []
             for _ in range(nb):
                 if proc._storage:
                     collected.append(proc.output())
@@ -39,7 +38,7 @@ class JSONExportPlugin:
 if __name__ == "__main__":
     print("=== Code Nexus - Data Pipeline ===")
     print("Initialize Data Stream...")
-    ds = PipelineDataStream()
+    ds = DataStream()
     ds.print_processors_stats()
     print("Registering Processors")
     np = NumericProcessor()

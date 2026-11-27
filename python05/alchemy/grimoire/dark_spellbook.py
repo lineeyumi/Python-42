@@ -8,4 +8,4 @@ def dark_spell_allowed_ingredients() -> List[str]:
 
 def dark_spell_record(spell_name: str, ingredients: str) -> str:
     status = dark_validate_ingredients(ingredients)
-    return f"Dark spell recorded: {spell_name} ({ingredients} - {status})"
+    return f"Dark spell recorded: {spell_name} ({ingredients} {status})"

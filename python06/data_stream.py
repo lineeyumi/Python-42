@@ -1,9 +1,9 @@
 import typing
 from data_processor import (
     DataProcessor,
+    LogProcessor,
     NumericProcessor,
     TextProcessor,
-    LogProcessor,
 )
 
 
@@ -41,7 +41,7 @@ class DataStream:
             print("No processor found, no data")
             return
         for proc in self.processors:
-            name = ""
+            name = type(proc).__name__
             if isinstance(proc, NumericProcessor):
                 name = "Numeric Processor"
             elif isinstance(proc, TextProcessor):

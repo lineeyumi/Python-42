@@ -1,8 +1,8 @@
 from ex4.strategies import (
-    NormalStrategy,
     AggressiveStrategy,
-    InvalidStrategyException,
     BattleStrategy,
+    InvalidStrategyException,
+    NormalStrategy,
 )
 
 __all__ = [
