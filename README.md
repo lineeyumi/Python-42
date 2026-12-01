@@ -6,6 +6,8 @@ This repository is a compilation of Python project from the Milestone 2 of Écol
 
 The projects presented here cover the 11 Python lists from the new Common Core (2026), from Python 00 to Python 6-bis, then Python 9, organized to its own list of exercises.
 
+It also contains the directory for the A-Maze-ing project. 
+
 This folder will be updated as I finish each module.
 
 Any questions about this, feel free to contact me.
